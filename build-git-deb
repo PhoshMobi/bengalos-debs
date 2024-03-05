@@ -1,0 +1,53 @@
+#!/bin/bash
+#
+# Build a snapshot of a Debian package in git
+
+TOP=$(realpath .)
+
+function usage()
+{
+   echo "Usage: $0 URL dist"
+}
+
+set -e
+
+if [ -z "$2" ];then
+    usage
+    exit 1
+fi
+
+url="$1"
+proj=$(basename $url .git)
+dist="$2"
+
+echo "Building $proj"
+
+git clone --shallow-submodules --recurse-submodules --depth=1 "$url"
+
+cd "$proj"
+
+# Apply patches if any
+if ls "${TOP}/patches/${proj}/"0*.patch >& /dev/null; then
+    for patch in "${TOP}/patches/${proj}/"0*.patch; do
+	git am "$patch"
+    done
+fi
+
+apt-get -y --no-install-recommends build-dep .
+
+[ -z "$CI_JOB_ID" ] || VER=".$CI_JOB_ID"
+SUFFIX="+nb$(date +'%Y%m%d')${VER}"
+VISUAL=/bin/true dch -D$dist -l"${SUFFIX}" "Nightly build"
+
+BUILDTYPE=-b
+if [ "$(dpkg-architecture -qDEB_TARGET_ARCH)" != "amd64" ]; then
+  BUILDTYPE=-B
+
+  # Skip source packages that contain only arch all packages
+  if ! grep -qs "Architecture: any" debian/control; then
+    exit 0
+  fi
+fi
+
+dpkg-buildpackage -uc -us -rfakeroot "${BUILDTYPE}"
+

@@ -1,0 +1,65 @@
+stages:
+  - world
+  - extra
+
+.build:
+  variables:
+    DEBIAN_DIST: trixie
+    DEBIAN_IMAGE: debian:trixie
+    DEB_BUILD_PROFILES: nocheck pkg.phoc.embedwlroots pkg.phoc.trace
+    DEB_BUILD_OPTIONS: nocheck
+    DEBFULLNAME: "Next builds"
+    DEBEMAIL: "next-builds@phosh.mobi"
+  image: $DEBIAN_IMAGE
+  dependencies: []
+  before_script:
+    - rm -f *.deb *.changes *.dsc *.build*
+    - apt-get -y update
+    - apt-get -y install eatmydata
+    - apt-get -y install --no-install-recommends build-essential devscripts git ca-certificates
+    - git config --global user.email "you@example.com"
+    - git config --global user.name "Your Name"
+  script:
+    - ./build-git-deb $URL $DEBIAN_DIST
+  tags:
+    - $TAG
+  artifacts:
+    when: always
+    paths:
+      - '*.deb'
+      - '*.changes'
+      - '*.buildinfo'
+    expire_in: 1d
+
+build-world-nightly:
+  stage: world
+  extends: .build
+  parallel:
+    matrix:
+      - TAG: ["librem5:arm64", "librem5"]
+        URL:
+        - "https://gitlab.gnome.org/World/Phosh/phoc.git"
+        - "https://gitlab.gnome.org/World/Phosh/phosh.git"
+        - "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings.git"
+        - "https://gitlab.gnome.org/World/Phosh/phosh-tour.git"
+
+build-apps-nightly:
+  stage: extra
+  extends: .build
+  parallel:
+    matrix:
+      - TAG: ["librem5:arm64", "librem5"]
+        URL:
+        - "https://gitlab.gnome.org/GNOME/calls.git"
+        - "https://gitlab.gnome.org/World/chatty.git"
+
+build-extra-nightly:
+  stage: extra
+  extends: .build
+  parallel:
+    matrix:
+      - TAG: ["librem5:arm64", "librem5"]
+        URL:
+        - "https://gitlab.gnome.org/guidog/phosh-osk-stub.git"
+        - "https://gitlab.gnome.org/guidog/phosh-wallpapers.git"
+        - "https://gitlab.gnome.org/guidog/xdg-desktop-portal-phosh.git"
