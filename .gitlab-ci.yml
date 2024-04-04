@@ -38,6 +38,7 @@ build-world-nightly:
     matrix:
       - TAG: ["librem5:arm64", "librem5"]
         URL:
+        - "https://gitlab.gnome.org/World/Phosh/gmobile.git"
         - "https://gitlab.gnome.org/World/Phosh/phoc.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings.git"
