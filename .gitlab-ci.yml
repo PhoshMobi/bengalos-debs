@@ -64,3 +64,13 @@ build-extra-core-nightly:
         - "https://gitlab.gnome.org/guidog/phosh-osk-stub.git"
         - "https://gitlab.gnome.org/guidog/phosh-wallpapers.git"
         - "https://gitlab.gnome.org/guidog/xdg-desktop-portal-phosh.git"
+
+build-extra-apps-nightly:
+  stage: extra
+  extends: .build
+  parallel:
+    matrix:
+      - TAG: ["librem5:arm64", "librem5"]
+        BRANCH: packaging/trixie
+        URL:
+        - "https://gitlab.gnome.org/guidog/gnome-clocks.git"
