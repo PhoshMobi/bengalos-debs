@@ -31,7 +31,7 @@ stages:
       - '*.buildinfo'
     expire_in: 1d
 
-build-world-nightly:
+build-world-core-nightly:
   stage: world
   extends: .build
   parallel:
@@ -44,8 +44,8 @@ build-world-nightly:
         - "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh-tour.git"
 
-build-apps-nightly:
-  stage: extra
+build-world-apps-nightly:
+  stage: world
   extends: .build
   parallel:
     matrix:
@@ -54,7 +54,7 @@ build-apps-nightly:
         - "https://gitlab.gnome.org/GNOME/calls.git"
         - "https://gitlab.gnome.org/World/chatty.git"
 
-build-extra-nightly:
+build-extra-core-nightly:
   stage: extra
   extends: .build
   parallel:
