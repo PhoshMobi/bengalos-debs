@@ -19,10 +19,15 @@ fi
 url="$1"
 proj=$(basename $url .git)
 dist="$2"
+branch="$3"
+
+if [ -n "$branch" ]; then
+  branch="-b $branch"
+fi
 
 echo "Building $proj"
 
-git clone --shallow-submodules --recurse-submodules --depth=1 "$url"
+git clone ${branch} --shallow-submodules --recurse-submodules --depth=1 "$url"
 
 cd "$proj"
 

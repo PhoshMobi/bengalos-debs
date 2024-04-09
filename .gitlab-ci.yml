@@ -20,7 +20,7 @@ stages:
     - git config --global user.email "you@example.com"
     - git config --global user.name "Your Name"
   script:
-    - ./build-git-deb $URL $DEBIAN_DIST
+    - ./build-git-deb $URL $DEBIAN_DIST $BRANCH
   tags:
     - $TAG
   artifacts:
