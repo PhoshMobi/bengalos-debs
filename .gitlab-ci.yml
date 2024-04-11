@@ -73,4 +73,5 @@ build-extra-apps-nightly:
       - TAG: ["librem5:arm64", "librem5"]
         BRANCH: packaging/trixie
         URL:
-        - "https://gitlab.gnome.org/guidog/gnome-clocks.git"
+        - "https://source.puri.sm/agx/gnome-clocks.git"
+        - "https://source.puri.sm/agx/gnome-screenshots.git"
