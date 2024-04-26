@@ -49,7 +49,8 @@ if [ "$(dpkg-architecture -qDEB_TARGET_ARCH)" != "amd64" ]; then
   BUILDTYPE=-B
 
   # Skip source packages that contain only arch all packages
-  if ! grep -qs "Architecture: any" debian/control; then
+  if ! grep -qs -E "Architecture: (linux-)?any" debian/control; then
+    echo "Skipping $proj, it does not contain a package for 'Architecture: any'."
     exit 0
   fi
 fi
