@@ -62,6 +62,7 @@ build-world-squeekboard-nightly:
     - apt-get -y --no-upgrade --no-install-recommends install librust-gio-dev librust-glib-dev librust-glib-sys-dev librust-gtk-dev librust-gtk-sys-dev
     - apt-get -y --no-upgrade --no-install-recommends install -t experimental librust-serde-yaml-dev
     - ./build-git-deb $URL $DEBIAN_DIST $BRANCH
+  allow_failure: true
 
 build-world-apps-nightly:
   stage: world
