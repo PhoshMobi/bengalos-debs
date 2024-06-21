@@ -45,26 +45,7 @@ build-world-core-nightly:
         - "https://gitlab.gnome.org/World/Phosh/phosh.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh-mobile-settings.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh-tour.git"
-
-build-world-squeekboard-nightly:
-  stage: world
-  extends: .build
-  parallel:
-    matrix:
-      - TAG: ["librem5:arm64", "librem5"]
-        URL:
         - "https://gitlab.gnome.org/World/Phosh/squeekboard.git"
-  script:
-  # Workaround: Install build-dependencies that are unavailable in Debian Testing,
-  # from Debian Unstable and Debian Experimental.
-    - echo "deb http://deb.debian.org/debian/ unstable main" > /etc/apt/sources.list.d/unstable.list
-    - echo "deb http://deb.debian.org/debian/ experimental main" > /etc/apt/sources.list.d/experimental.list
-    - echo "APT::Default-Release \"$DEBIAN_DIST\";" > /etc/apt/apt.conf.d/default-release
-    - apt-get -y update
-    - apt-get -y --no-upgrade --no-install-recommends install librust-gio-dev librust-glib-dev librust-glib-sys-dev librust-gtk-dev librust-gtk-sys-dev
-    - apt-get -y --no-upgrade --no-install-recommends install -t experimental librust-serde-yaml-dev
-    - ./build-git-deb $URL $DEBIAN_DIST $BRANCH
-  allow_failure: true
 
 build-world-apps-nightly:
   stage: world
