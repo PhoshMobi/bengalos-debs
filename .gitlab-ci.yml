@@ -38,6 +38,8 @@ build-world-core-nightly:
     matrix:
       - TAG: ["librem5:arm64", "librem5"]
         URL:
+        - "https://source.puri.sm/Librem5/feedbackd.git"
+        - "https://source.puri.sm/Librem5/feedbackd-device-themes.git"
         - "https://gitlab.gnome.org/World/Phosh/gmobile.git"
         - "https://gitlab.gnome.org/World/Phosh/phoc.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh.git"
