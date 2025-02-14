@@ -68,6 +68,7 @@ build-extra-core-nightly:
         URL:
         - "https://gitlab.gnome.org/guidog/phosh-osk-stub.git"
         - "https://gitlab.gnome.org/guidog/phosh-wallpapers.git"
+        - "https://github.com/samcday/phrog.git"
         - "https://gitlab.gnome.org/guidog/xdg-desktop-portal-phosh.git"
 
 build-extra-apps-nightly:
