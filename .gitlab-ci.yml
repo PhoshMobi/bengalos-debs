@@ -6,6 +6,7 @@ stages:
   variables:
     DEBIAN_DIST: trixie
     DEBIAN_IMAGE: debian:trixie
+    DEBIAN_TARGET_DIST: trixie-nightly
     DEB_BUILD_PROFILES: nocheck pkg.phoc.embedwlroots pkg.phoc.trace
     DEB_BUILD_OPTIONS: nocheck
     DEBFULLNAME: "Next builds"
@@ -14,6 +15,7 @@ stages:
   dependencies: []
   before_script:
     - rm -f *.deb *.changes *.dsc *.build*
+    - cp phosh-nightly.sources /etc/apt/sources.list.d/
     - apt-get -y update
     - apt-get -y install eatmydata
     - apt-get -y install --no-install-recommends build-essential devscripts git ca-certificates
@@ -66,6 +68,7 @@ build-extra-core-nightly:
         URL:
         - "https://gitlab.gnome.org/guidog/phosh-osk-stub.git"
         - "https://gitlab.gnome.org/guidog/phosh-wallpapers.git"
+        - "https://github.com/samcday/phrog.git"
         - "https://gitlab.gnome.org/guidog/xdg-desktop-portal-phosh.git"
 
 build-extra-apps-nightly:
