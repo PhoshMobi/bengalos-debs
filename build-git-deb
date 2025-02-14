@@ -38,7 +38,9 @@ if ls "${TOP}/patches/${proj}/"0*.patch >& /dev/null; then
     done
 fi
 
-apt-get -y --no-install-recommends build-dep .
+target_release=()
+[[ -n "$DEBIAN_TARGET_DIST" ]] && target_release=(-t trixie-nightly)
+apt-get -y --no-install-recommends "${target_release[@]}" build-dep .
 
 [ -z "$CI_JOB_ID" ] || VER=".$CI_JOB_ID"
 SUFFIX="+nb$(date +'%Y%m%d')${VER}"
