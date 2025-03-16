@@ -42,7 +42,7 @@ target_release=()
 [[ -n "$DEBIAN_TARGET_DIST" ]] && target_release=(-t trixie-nightly)
 apt-get -y --no-install-recommends "${target_release[@]}" build-dep .
 
-[ -z "$CI_JOB_ID" ] || VER=".$CI_JOB_ID"
+[ -z "$CI_PIPELINE_ID" ] || VER=".$CI_PIPELINE_ID"
 SUFFIX="+nb$(date +'%Y%m%d')${VER}"
 VISUAL=/bin/true dch -D$dist -l"${SUFFIX}" "Nightly build"
 
