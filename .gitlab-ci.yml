@@ -7,7 +7,7 @@ stages:
     DEBIAN_DIST: trixie
     DEBIAN_IMAGE: debian:trixie
     DEBIAN_TARGET_DIST: trixie-nightly
-    DEB_BUILD_PROFILES: nocheck pkg.phoc.embedwlroots pkg.phoc.trace
+    DEB_BUILD_PROFILES: nocheck noinsttest pkg.phoc.embedwlroots pkg.phoc.trace
     DEB_BUILD_OPTIONS: nocheck
     DEBFULLNAME: "Next builds"
     DEBEMAIL: "next-builds@phosh.mobi"
