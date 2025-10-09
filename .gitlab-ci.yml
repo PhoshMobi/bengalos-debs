@@ -81,4 +81,5 @@ build-extra-apps-nightly:
         BRANCH: packaging/forky
         URL:
         - "https://source.puri.sm/agx/gnome-clocks.git"
+        - "https://source.puri.sm/agx/gnome-initial-setup.git"
         - "https://source.puri.sm/agx/gnome-screenshots.git"
