@@ -4,9 +4,9 @@ stages:
 
 .build:
   variables:
-    DEBIAN_DIST: trixie
-    DEBIAN_IMAGE: debian:trixie
-    DEBIAN_TARGET_DIST: trixie-nightly
+    DEBIAN_DIST: forky
+    DEBIAN_IMAGE: debian:forky
+    DEBIAN_TARGET_DIST: forky-nightly
     DEB_BUILD_PROFILES: nocheck noinsttest pkg.phoc.embedwlroots pkg.phoc.trace
     DEB_BUILD_OPTIONS: nocheck
     DEBFULLNAME: "Next builds"
@@ -19,8 +19,8 @@ stages:
     - apt-get -y update
     - apt-get -y install eatmydata
     - apt-get -y install --no-install-recommends build-essential devscripts git ca-certificates
-    - git config --global user.email "you@example.com"
-    - git config --global user.name "Your Name"
+    - git config --global user.email "team@phosh.com"
+    - git config --global user.name "Phosh nightly builds"
   script:
     - ./build-git-deb $URL $DEBIAN_DIST $BRANCH
   tags:
@@ -78,7 +78,7 @@ build-extra-apps-nightly:
   parallel:
     matrix:
       - TAG: ["librem5:arm64", "librem5"]
-        BRANCH: packaging/trixie
+        BRANCH: packaging/forky
         URL:
         - "https://source.puri.sm/agx/gnome-clocks.git"
         - "https://source.puri.sm/agx/gnome-screenshots.git"
