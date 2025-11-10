@@ -80,6 +80,6 @@ build-extra-apps-nightly:
       - TAG: ["librem5:arm64", "librem5"]
         BRANCH: packaging/forky
         URL:
-        - "https://source.puri.sm/agx/gnome-clocks.git"
-        - "https://source.puri.sm/agx/gnome-initial-setup.git"
-        - "https://source.puri.sm/agx/gnome-screenshots.git"
+        - "https://salsa.debian.org/BengalOS-team/pkgs/gnome-clocks.git"
+        - "https://salsa.debian.org/BengalOS-team/pkgs/gnome-screenshots.git"
+        - "https://salsa.debian.org/BengalOS-team/pkgs/gnome-initial-setup.git"
