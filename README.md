@@ -1,1 +1,2 @@
-Gitlab ci config and scrips to build phosh nightly Debian packages.
+Gitlab CI config and scripts to build nightly Debian packages for BengalOS.
+

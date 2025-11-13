@@ -39,7 +39,7 @@ if ls "${TOP}/patches/${proj}/"0*.patch >& /dev/null; then
 fi
 
 target_release=()
-[[ -n "$DEBIAN_TARGET_DIST" ]] && target_release=(-t trixie-nightly)
+[[ -n "$DEBIAN_TARGET_DIST" ]] && target_release=(-t forky-nightly)
 apt-get -y --no-install-recommends "${target_release[@]}" build-dep .
 
 [ -z "$CI_PIPELINE_ID" ] || VER=".$CI_PIPELINE_ID"
