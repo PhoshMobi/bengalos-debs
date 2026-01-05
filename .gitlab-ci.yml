@@ -70,7 +70,6 @@ build-extra-core-nightly:
         - "https://gitlab.gnome.org/guidog/phosh-wallpapers.git"
         - "https://github.com/samcday/phrog.git"
         - "https://gitlab.gnome.org/World/Phosh/xdg-desktop-portal-phosh.git"
-        - "https://gitlab.gnome.org/World/Phosh/squeekboard.git"
 
 build-extra-apps-nightly:
   stage: extra
