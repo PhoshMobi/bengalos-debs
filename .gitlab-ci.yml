@@ -92,4 +92,5 @@ build-extra-system-nightly:
     matrix:
       - TAG: ["debs:arm64", "debs"]
         URL:
+        - "https://salsa.debian.org/BengalOS-team/pkgs/accountsservice.git"
         - "https://salsa.debian.org/BengalOS-team/pkgs/droid-juicer.git"
