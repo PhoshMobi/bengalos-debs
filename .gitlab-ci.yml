@@ -66,11 +66,11 @@ build-extra-core-nightly:
     matrix:
       - TAG: ["debs:arm64", "debs"]
         URL:
-        - "https://gitlab.freedesktop.org/devrtz/cellbroadcastd.git"
-        - "https://gitlab.gnome.org/World/Phosh/phosh-wallpapers.git"
         - "https://github.com/samcday/phrog.git"
+        - "https://gitlab.freedesktop.org/devrtz/cellbroadcastd.git"
+        - "https://gitlab.gnome.org/World/Phosh/phosh-first-boot.git"
+        - "https://gitlab.gnome.org/World/Phosh/phosh-wallpapers.git"
         - "https://gitlab.gnome.org/World/Phosh/xdg-desktop-portal-phosh.git"
-        - "https://codeberg.org/agx/phosh-first-boot.git"
 
 build-extra-apps-nightly:
   stage: extra
