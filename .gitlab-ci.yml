@@ -84,7 +84,6 @@ build-extra-apps-nightly:
         - "https://salsa.debian.org/BengalOS-team/pkgs/cameractrl.git"
         - "https://salsa.debian.org/BengalOS-team/pkgs/gnome-clocks.git"
         - "https://salsa.debian.org/BengalOS-team/pkgs/gnome-screenshots.git"
-        - "https://salsa.debian.org/BengalOS-team/pkgs/gnome-initial-setup.git"
 
 build-extra-system-nightly:
   stage: extra
