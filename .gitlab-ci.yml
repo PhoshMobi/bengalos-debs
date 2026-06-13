@@ -95,3 +95,13 @@ build-extra-system-nightly:
         URL:
         - "https://salsa.debian.org/BengalOS-team/pkgs/accountsservice.git"
         - "https://salsa.debian.org/BengalOS-team/pkgs/systemd.git"
+
+build-bengalos-system-nightly:
+  stage: extra
+  extends: .build
+  parallel:
+    matrix:
+      - TAG: ["debs"]
+        BRANCH: packaging/forky
+        URL:
+        - "https://salsa.debian.org/BengalOS-team/pkgs/bengalos.git"
