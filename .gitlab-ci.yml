@@ -40,8 +40,8 @@ build-world-core-nightly:
     matrix:
       - TAG: ["debs:arm64", "debs"]
         URL:
-        - "https://gitlab.freedesktop.org/agx/feedbackd.git"
-        - "https://gitlab.freedesktop.org/agx/feedbackd-device-themes.git"
+        - "https://gitlab.freedesktop.org/feedbackd/feedbackd.git"
+        - "https://gitlab.freedesktop.org/feedbackd/feedbackd-device-themes.git"
         - "https://gitlab.gnome.org/World/Phosh/gmobile.git"
         - "https://gitlab.gnome.org/World/Phosh/phoc.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh.git"
