@@ -91,5 +91,7 @@ build-extra-system-nightly:
   parallel:
     matrix:
       - TAG: ["debs:arm64", "debs"]
+        BRANCH: packaging/forky
         URL:
         - "https://salsa.debian.org/BengalOS-team/pkgs/accountsservice.git"
+        - "https://salsa.debian.org/BengalOS-team/pkgs/systemd.git"
