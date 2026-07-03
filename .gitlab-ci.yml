@@ -2,6 +2,15 @@ stages:
   - world
   - extra
 
+default:
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+      - scheduler_failure
+      - api_failure
+
 .build:
   variables:
     DEBIAN_DIST: forky
