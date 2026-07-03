@@ -3,6 +3,7 @@ stages:
   - extra
 
 default:
+  interruptible: true
   retry:
     max: 2
     when:
@@ -10,6 +11,10 @@ default:
       - stuck_or_timeout_failure
       - scheduler_failure
       - api_failure
+
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
 
 .build:
   variables:
