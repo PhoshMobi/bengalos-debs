@@ -43,7 +43,7 @@ target_release=()
 apt-get -y --no-install-recommends "${target_release[@]}" build-dep .
 
 [ -z "$CI_PIPELINE_ID" ] || VER=".$CI_PIPELINE_ID"
-SUFFIX="+nb$(date +'%Y%m%d')${VER}"
+SUFFIX="+nb$(date --utc +'%Y%m%d')${VER}"
 VISUAL=/bin/true dch -D$dist -l"${SUFFIX}" "Nightly build"
 
 BUILDTYPE=-b
