@@ -1,0 +1,42 @@
+---
+# This is used by our kernel builds so we don't need to modify the source tree
+stages:
+  - build
+
+variables:
+  GIT_STRATEGY: fetch
+  DEBFULLNAME: "Phosh nightly builds"
+  DEBEMAIL: "team@phosh.mobi"
+  DEPS: cpio build-essential bc bison flex fakeroot git kmod libssl-dev libdw-dev libelf-dev dwarves debhelper dpkg-dev
+        rsync zstd
+        crossbuild-essential-${ARCH}
+        libssl-dev:${ARCH}
+
+build-bindeb:
+  image: debian:forky
+  stage: build
+  tags:
+    - debs
+  before_script:
+    - |
+      : "${ARCH:?ARCH must be set}"
+      : "${DEFCONFIG:?DEFCONFIG must be set}"
+      : "${CROSS_COMPILE:?CROSS_COMPILE must be set}"
+    - 'dpkg --add-architecture ${ARCH}'
+    - 'apt -y update'
+    - 'apt -y install ${DEPS}'
+    - git config --global user.email "${DEBEMAIL}"
+    - git config --global user.name "${DEBFULLNAME}"
+  script:
+    - 'rm -f ../*.deb'
+    - 'echo "Using configs: ${DEFCONFIG}"'
+    - 'make ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" ${DEFCONFIG}'
+    - 'make -j$(nproc) ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" bindeb-pkg'
+    - 'cp -l ../linux-image-*_${ARCH}.deb .'
+    # Skip debug package since it's huge
+    - 'rm -f linux-image-*-dbg_*_${ARCH}.deb'
+    - 'ls -l *.deb'
+  artifacts:
+    paths:
+      - 'linux-image-*_${ARCH}.deb'
+    expire_in: 1 day
