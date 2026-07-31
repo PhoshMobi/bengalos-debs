@@ -1,4 +1,5 @@
 stages:
+  - prepare
   - world
   - extra
 
@@ -16,6 +17,21 @@ workflow:
   auto_cancel:
     on_new_commit: interruptible
 
+set-build-timestamp:
+  stage: prepare
+  image: debian:forky
+  tags:
+    - debs
+  script:
+    # Ensure we have the same date over all builds
+    - |
+      echo "BENGALOS_SNAPSHOT_TIMESTAMP=$(date +%s)" > build.env
+      source build.env
+      echo -n "Setting build timestamp to ${BENGALOS_SNAPSHOT_TIMESTAMP}"
+  artifacts:
+    reports:
+      dotenv: build.env
+
 .build:
   variables:
     DEBIAN_DIST: forky
@@ -27,6 +43,9 @@ workflow:
     DEBEMAIL: "next-builds@phosh.mobi"
   image: $DEBIAN_IMAGE
   dependencies: []
+  needs:
+    - job: set-build-timestamp
+      artifacts: true
   before_script:
     - rm -f *.deb *.changes *.dsc *.build*
     - cp phosh-nightly.sources /etc/apt/sources.list.d/
