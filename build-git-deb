@@ -17,7 +17,7 @@ if [ -z "$2" ];then
 fi
 
 url="$1"
-proj=$(basename $url .git)
+proj=$(basename "$url" .git)
 dist="$2"
 branch="$3"
 
@@ -43,8 +43,12 @@ target_release=()
 apt-get -y --no-install-recommends "${target_release[@]}" build-dep .
 
 [ -z "$CI_PIPELINE_ID" ] || VER=".$CI_PIPELINE_ID"
-SUFFIX="+nb$(date --utc +'%Y%m%d')${VER}"
-VISUAL=/bin/true dch -D$dist -l"${SUFFIX}" "Nightly build"
+
+BUILD_DATE="$(date --utc --date="@${BENGALOS_SNAPSHOT_TIMESTAMP:-$(date +%s)}" +%Y%m%d)"
+SUFFIX="+nb${BUILD_DATE}${VER}"
+echo "Using build suffix: ${SUFFIX}"
+
+VISUAL=/bin/true dch -D"$dist" -l"${SUFFIX}" "Nightly build"
 
 BUILDTYPE=-b
 if [ "$(dpkg-architecture -qDEB_TARGET_ARCH)" != "amd64" ]; then
