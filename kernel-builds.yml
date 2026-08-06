@@ -7,8 +7,9 @@ variables:
   GIT_STRATEGY: fetch
   DEBFULLNAME: "Phosh nightly builds"
   DEBEMAIL: "team@phosh.mobi"
+  CONFIG: "arch/${ARCH}/configs/bengalos.config"
   DEPS: cpio build-essential bc bison flex fakeroot git kmod libssl-dev libdw-dev libelf-dev dwarves debhelper dpkg-dev
-        rsync zstd
+        rsync wget zstd
         crossbuild-essential-${ARCH}
         libssl-dev:${ARCH}
 
@@ -30,7 +31,8 @@ build-bindeb:
   script:
     - 'rm -f ../*.deb'
     - 'echo "Using configs: ${DEFCONFIG}"'
-    - 'make ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" ${DEFCONFIG}'
+    - 'wget -O ${CONFIG} https://salsa.debian.org/BengalOS-team/bengalos-debs/-/raw/main/kernel-configs/bengalos.config'
+    - 'make ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" ${DEFCONFIG} bengalos.config'
     - 'make -j$(nproc) ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" bindeb-pkg'
     - 'cp -l ../linux-image-*_${ARCH}.deb .'
     # Skip debug package since it's huge
