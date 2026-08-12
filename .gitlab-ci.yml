@@ -137,7 +137,6 @@ build-bengalos-system-nightly:
   parallel:
     matrix:
       - TAG: ["debs"]
-        BRANCH: packaging/forky
         URL:
         - "https://salsa.debian.org/BengalOS-team/pkgs/bengalos.git"
         - "https://salsa.debian.org/BengalOS-team/pkgs/bengalos-firmware.git"
