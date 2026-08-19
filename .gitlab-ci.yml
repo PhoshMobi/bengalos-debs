@@ -102,6 +102,7 @@ build-extra-core-nightly:
         - "https://github.com/samcday/phrog.git"
         - "https://gitlab.freedesktop.org/devrtz/cellbroadcastd.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh-first-boot.git"
+        - "https://gitlab.gnome.org/World/Phosh/phosh-osk-data.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh-session-services.git"
         - "https://gitlab.gnome.org/World/Phosh/phosh-wallpapers.git"
         - "https://gitlab.gnome.org/World/Phosh/xdg-desktop-portal-phosh.git"
