@@ -27,7 +27,8 @@ set-build-timestamp:
     - |
       echo "BENGALOS_SNAPSHOT_TIMESTAMP=$(date +%s)" > build.env
       source build.env
-      echo -n "Setting build timestamp to ${BENGALOS_SNAPSHOT_TIMESTAMP}"
+      DATETIME=$(date --utc --date="@${BENGALOS_SNAPSHOT_TIMESTAMP}" +%Y%m%d)
+      echo -n "Setting build timestamp to ${BENGALOS_SNAPSHOT_TIMESTAMP}: ${DATETIME}"
   artifacts:
     reports:
       dotenv: build.env
