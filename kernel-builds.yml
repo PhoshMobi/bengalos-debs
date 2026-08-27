@@ -31,6 +31,7 @@ build-bindeb:
   script:
     - 'rm -f ../*.deb'
     - 'echo "Using configs: ${DEFCONFIG}"'
+    - 'echo "Building for: ${ARCH} with ${CROSS_COMPILE} prefix"'
     - 'wget -O ${CONFIG} https://salsa.debian.org/BengalOS-team/bengalos-debs/-/raw/main/kernel-configs/bengalos.config'
     - 'make ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" ${DEFCONFIG} bengalos.config'
     - 'make -j$(nproc) ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" bindeb-pkg'
