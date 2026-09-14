@@ -26,7 +26,7 @@ if [ -n "$branch" ]; then
 fi
 
 echo "Building $proj"
-
+# shellcheck disable=SC2086
 git clone ${branch} --shallow-submodules --recurse-submodules --depth=1 "$url"
 
 cd "$proj"
