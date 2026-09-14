@@ -33,8 +33,7 @@ build-bindeb:
     - 'echo "Using configs: ${DEFCONFIG}"'
     - 'echo "Building for: ${ARCH} with ${CROSS_COMPILE} prefix"'
     - 'wget -O ${CONFIG} https://salsa.debian.org/BengalOS-team/bengalos-debs/-/raw/main/kernel-configs/bengalos.config'
-    - 'make ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" ${DEFCONFIG} bengalos.config'
-    - 'make -j$(nproc) ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" bindeb-pkg'
+    - kernel-builds/kernel-build.sh
     - 'cp -l ../linux-image-*_${ARCH}.deb .'
     # Skip debug package since it's huge
     - 'rm -f linux-image-*-dbg_*_${ARCH}.deb'
