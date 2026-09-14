@@ -17,7 +17,7 @@ build-bindeb:
   image: debian:forky
   stage: build
   variables:
-    CIURL: https://salsa.debian.org/agx/bengalos-debs/raw/main/
+    CIURL: https://salsa.debian.org/BengalOS-team/bengalos-debs/raw/main/
     BUILD: kernel-build.sh
   tags:
     - debs
@@ -33,7 +33,7 @@ build-bindeb:
     - git config --global user.name "${DEBFULLNAME}"
   script:
     - 'rm -f ../*.deb'
-    - 'echo "Fetching CI from ${CIRUL}"'
+    - 'echo "Fetching CI from ${CIRUL}'
     - 'echo "Using configs: ${DEFCONFIG}"'
     - 'echo "Building for: ${ARCH} with ${CROSS_COMPILE} prefix"'
     - 'wget -O ${CONFIG} ${CIURL}/kernel-configs/bengalos.config'
