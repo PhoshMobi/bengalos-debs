@@ -39,11 +39,13 @@ build-bindeb:
     - 'wget -O ${CONFIG} ${CIURL}/kernel-configs/bengalos.config'
     - 'wget -O ${BUILD} ${CIURL}/kernel-builds/${BUILD} && chmod a+x ${BUILD}'
     - './${BUILD}'
-    - 'cp -l ../linux-image-*_${ARCH}.deb .'
+    - 'cp -l ../linux-image-*_${ARCH}.deb ../linux-upstream_*_${ARCH}.changes ../linux-upstream_*_${ARCH}.buildinfo .'
     # Skip debug package since it's huge
     - 'rm -f linux-image-*-dbg_*_${ARCH}.deb'
-    - 'ls -l *.deb'
+    - 'ls -l *.deb *.changes *.buildinfo'
   artifacts:
     paths:
       - 'linux-image-*_${ARCH}.deb'
+      - 'linux-upstream_*_${ARCH}.changes'
+      - 'linux-upstream_*_${ARCH}.buildinfo'
     expire_in: 1 day
