@@ -19,6 +19,7 @@ build-bindeb:
   variables:
     CIURL: https://salsa.debian.org/BengalOS-team/bengalos-debs/raw/main/
     BUILD: kernel-build.sh
+    KDEB_CHANGELOG_DIST: forky-nightly
   tags:
     - debs
   before_script:
