@@ -16,6 +16,9 @@ variables:
 build-bindeb:
   image: debian:forky
   stage: build
+  variables:
+    CIURL: https://salsa.debian.org/BengalOS-team/bengalos-debs/raw/main/
+    BUILD: kernel-build.sh
   tags:
     - debs
   before_script:
@@ -30,10 +33,12 @@ build-bindeb:
     - git config --global user.name "${DEBFULLNAME}"
   script:
     - 'rm -f ../*.deb'
+    - 'echo "Fetching CI from ${CIRUL}'
     - 'echo "Using configs: ${DEFCONFIG}"'
     - 'echo "Building for: ${ARCH} with ${CROSS_COMPILE} prefix"'
-    - 'wget -O ${CONFIG} https://salsa.debian.org/BengalOS-team/bengalos-debs/-/raw/main/kernel-configs/bengalos.config'
-    - kernel-builds/kernel-build.sh
+    - 'wget -O ${CONFIG} ${CIURL}/kernel-configs/bengalos.config'
+    - 'wget -O ${BUILD} ${CIURL}/kernel-builds/${BUILD} && chmod a+x ${BUILD}'
+    - './${BUILD}'
     - 'cp -l ../linux-image-*_${ARCH}.deb .'
     # Skip debug package since it's huge
     - 'rm -f linux-image-*-dbg_*_${ARCH}.deb'
