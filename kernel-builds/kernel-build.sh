@@ -4,21 +4,6 @@
 
 set -e
 
-if [ -z "${ARCH}" ]; then
-    echo "ARCH not set" 1>&2
-    exit 1
-fi
-
-if [ -z "${CROSS_COMPILE}" ]; then
-    echo "CROSS_COMPILE not set" 1>&2
-    exit 1
-fi
-
-if [ -z "${DEFCONFIG}" ]; then
-    echo "DEFCONFIG not set" 1>&2
-    exit 1
-fi
-
 function help() {
     cat <<EOF
 Build a kernel in CI
@@ -41,6 +26,21 @@ while [ -n "$1" ]; do
 	;;
   esac
 done
+
+if [ -z "${ARCH}" ]; then
+    echo "ARCH not set" 1>&2
+    exit 1
+fi
+
+if [ -z "${CROSS_COMPILE}" ]; then
+    echo "CROSS_COMPILE not set" 1>&2
+    exit 1
+fi
+
+if [ -z "${DEFCONFIG}" ]; then
+    echo "DEFCONFIG not set" 1>&2
+    exit 1
+fi
 
 if [ -n "$CI_COMMIT_TAG" ]; then
   KDEB_PKGVERSION="${CI_COMMIT_TAG//bengalos\/}"
