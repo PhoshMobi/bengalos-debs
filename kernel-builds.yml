@@ -33,7 +33,7 @@ build-bindeb:
     - git config --global user.email "${DEBEMAIL}"
     - git config --global user.name "${DEBFULLNAME}"
   script:
-    - 'rm -f ../*.deb'
+    - 'rm -f ../*.deb ../*.changes ../*.buildinfo'
     - 'echo "Fetching CI from ${CIURL}"'
     - 'echo "Using configs: ${DEFCONFIG}"'
     - 'echo "Building for: ${ARCH} with ${CROSS_COMPILE} prefix"'
