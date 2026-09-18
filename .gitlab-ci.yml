@@ -30,7 +30,7 @@ variables:
 
 .blessed_builder_only: &blessed_builder_only
   rules:
-    - if: '$CI_PROJECT_IS_FORK == "false"'
+    - if: '$CI_PROJECT_PATH == "BengalOS-team/bengalos-debs"'
     - when: never
 
 set-build-timestamp:
