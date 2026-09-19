@@ -90,7 +90,7 @@ build-world-core-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["debs:arm64", "debs"]
+      - TAG: ["arm64", "debs"]
         URL:
         - "https://gitlab.freedesktop.org/feedbackd/feedbackd.git"
         - "https://gitlab.freedesktop.org/feedbackd/feedbackd-device-themes.git"
@@ -106,7 +106,7 @@ build-world-apps-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["debs:arm64", "debs"]
+      - TAG: ["arm64", "debs"]
         URL:
         - "https://gitlab.gnome.org/GNOME/calls.git"
         - "https://gitlab.gnome.org/World/chatty.git"
@@ -116,7 +116,7 @@ build-extra-core-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["debs:arm64", "debs"]
+      - TAG: ["arm64", "debs"]
         URL:
         - "https://github.com/samcday/phrog.git"
         - "https://gitlab.freedesktop.org/devrtz/cellbroadcastd.git"
@@ -132,7 +132,7 @@ build-extra-apps-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["debs:arm64", "debs"]
+      - TAG: ["arm64", "debs"]
         BRANCH: packaging/forky
         URL:
         - "https://salsa.debian.org/BengalOS-team/pkgs/cameractrl.git"
@@ -144,7 +144,7 @@ build-extra-system-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["debs:arm64", "debs"]
+      - TAG: ["arm64", "debs"]
         BRANCH: packaging/forky
         URL:
         - "https://salsa.debian.org/BengalOS-team/pkgs/accountsservice.git"
