@@ -3,5 +3,17 @@ SCRIPTS=\
   $(wildcard kernel-builds/*.sh)
   $(NULL)
 
-lint:
+PIPELINES=\
+  .gitlab-ci.yml \
+  kernel-builds.yml \
+  salsa-ci/bengalos-vars.yml \
+  .yamllint.yml \
+  $(NULL)
+
+lint: shell pipelines
+
+shell:
 	shellcheck $(SCRIPTS)
+
+pipelines:
+	yamllint $(PIPELINES)

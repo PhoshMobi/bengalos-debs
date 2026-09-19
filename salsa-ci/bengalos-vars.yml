@@ -1,0 +1,19 @@
+---
+# Variables to run salsa-ci for our (temporary) BengalOS forks
+variables:
+  # Our nightly job builds against forky
+  RELEASE: forky
+  # Add our nightly packages
+  SALSA_CI_EXTRA_REPOSITORY: "deb [trusted=yes] http://deb.phosh.mobi/nightly/ forky-nightly main non-free-firmware"
+  # Accept our forky-nightly
+  SALSA_CI_LINTIAN_SUPPRESS_TAGS: 'bad-distribution-in-changes-file'
+  # Piuparts does not know about our nightlies
+  SALSA_CI_DISABLE_PIUPARTS: 1
+  # Not relevant for our BengalOS builds:
+  SALSA_CI_DISABLE_BUILD_PACKAGE_I386: 1
+  SALSA_CI_DISABLE_BUILD_PACKAGE_ALL: 1
+  SALSA_CI_DISABLE_DEBREBUILD: 1
+  SALSA_CI_DISABLE_BLHC: 1
+  SALSA_CI_DISABLE_USCAN: 1
+  # …but arm64 is useful
+  SALSA_CI_DISABLE_BUILD_PACKAGE_ARM64: 0
