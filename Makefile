@@ -6,6 +6,7 @@ SCRIPTS=\
 PIPELINES=\
   .gitlab-ci.yml \
   kernel-builds.yml \
+  salsa-ci/bengalos-vars.yml \
   .yamllint.yml \
   $(NULL)
 
