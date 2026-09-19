@@ -31,7 +31,7 @@ git clone ${branch} --shallow-submodules --recurse-submodules --depth=1 "$url"
 
 cd "$proj"
 echo -n "Building "
-git desribe HEAD || true
+git describe HEAD || true
 
 # Apply patches if any
 if ls "${TOP}/patches/${proj}/"0*.patch >& /dev/null; then
