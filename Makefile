@@ -10,10 +10,19 @@ PIPELINES=\
   .yamllint.yml \
   $(NULL)
 
-lint: shell pipelines
+PY_SCRIPTS=\
+  kernel-builds/upload-kernel.py
+  $(NULL)
+
+lint: shell pipelines pylint
 
 shell:
 	shellcheck $(SCRIPTS)
 
+pylint:
+	black --check $(PY_SCRIPTS)
+	flake8 $(PY_SCRIPTS)
+
 pipelines:
 	yamllint $(PIPELINES)
+
