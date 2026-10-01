@@ -17,3 +17,8 @@ variables:
   SALSA_CI_DISABLE_USCAN: 1
   # …but arm64 is useful
   SALSA_CI_DISABLE_BUILD_PACKAGE_ARM64: 0
+  # Test the build profiles we use in BengalOS nightly builds
+  # Keep in sync with ~/.gitlab-ci.yml in this repo
+  SALSA_CI_ENABLE_BUILD_PACKAGE_PROFILES: 1
+  # Comma separated as it's passed to sbuild's --profiles
+  BUILD_PROFILES: nocheck,noinsttest,pkg.phoc.embedwlroots,pkg.phoc.trace,noudeb
