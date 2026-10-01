@@ -157,7 +157,6 @@ build-extra-system-nightly:
           - "https://salsa.debian.org/BengalOS-team/pkgs/droid-juicer.git"
           - "https://salsa.debian.org/BengalOS-team/pkgs/gdk-pixbuf.git"
           - "https://salsa.debian.org/BengalOS-team/pkgs/systemd.git"
-          - "https://salsa.debian.org/BengalOS-team/pkgs/vte2.91.git"
 
 build-bengalos-system-nightly:
   stage: extra
