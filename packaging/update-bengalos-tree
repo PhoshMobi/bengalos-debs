@@ -1,0 +1,22 @@
+#!/bin/bash
+#
+# Update the packaging branch with an update branch
+# replacing the target tree completely. This allows
+# for fast fowarard pushes without merge conflicts.
+#
+# Use: $0 <update-to-foo-branch>
+# THe branch should have a changelog from
+# gbp dch -R --local=bengalos
+
+set -e
+
+PKGBRANCH="packaging/forky"
+source="$1"
+
+git switch "${PKGBRANCH}"
+tree=$(git rev-parse "${source}"^{tree})
+parent1=$(git rev-parse HEAD)
+parent2=$(git rev-parse "${source}^{commit}")
+
+commit=$(git commit-tree "$tree" -p "$parent1" -p "$parent2" -m "Merge ${source} into ${PKGBRANCH}")
+git reset --hard "$commit"
