@@ -2,7 +2,7 @@
 # Variables to run salsa-ci for our (temporary) BengalOS forks
 variables:
   # Our nightly job builds against forky
-  RELEASE: forky
+  RELEASE: testing
   # Add our nightly packages
   SALSA_CI_EXTRA_REPOSITORY: "deb [trusted=yes] http://deb.phosh.mobi/nightly/ forky-nightly main non-free-firmware"
   # Accept our forky-nightly
