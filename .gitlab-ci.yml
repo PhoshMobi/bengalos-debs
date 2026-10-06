@@ -170,6 +170,7 @@ build-bengalos-system-nightly:
         URL:
           - "https://salsa.debian.org/BengalOS-team/pkgs/bengalos.git"
           - "https://salsa.debian.org/BengalOS-team/pkgs/bengalos-firmware.git"
+          - "https://salsa.debian.org/DebianOnMobile-team/meta-phosh.git"
 
 lint:
   stage: lint
