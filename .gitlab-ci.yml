@@ -44,7 +44,7 @@ set-build-timestamp:
   stage: prepare
   image: debian:forky
   tags:
-    - debs
+    - bengalos:debs
   script:
     # Ensure we have the same date over all builds
     - |
@@ -97,7 +97,7 @@ build-world-core-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["arm64", "debs"]
+      - TAG: ["arm64", "bengalos:debs"]
         URL:
           - "https://gitlab.freedesktop.org/feedbackd/feedbackd.git"
           - "https://gitlab.freedesktop.org/feedbackd/feedbackd-device-themes.git"
@@ -113,7 +113,7 @@ build-world-apps-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["arm64", "debs"]
+      - TAG: ["arm64", "bengalos:debs"]
         URL:
           - "https://gitlab.gnome.org/GNOME/calls.git"
           - "https://gitlab.gnome.org/World/chatty.git"
@@ -123,7 +123,7 @@ build-extra-core-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["arm64", "debs"]
+      - TAG: ["arm64", "bengalos:debs"]
         URL:
           - "https://github.com/samcday/phrog.git"
           - "https://gitlab.freedesktop.org/devrtz/cellbroadcastd.git"
@@ -139,7 +139,7 @@ build-extra-apps-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["arm64", "debs"]
+      - TAG: ["arm64", "bengalos:debs"]
         BRANCH: packaging/forky
         URL:
           - "https://salsa.debian.org/BengalOS-team/pkgs/cameractrl.git"
@@ -151,7 +151,7 @@ build-extra-system-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["arm64", "debs"]
+      - TAG: ["arm64", "bengalos:debs"]
         BRANCH: packaging/forky
         URL:
           - "https://salsa.debian.org/BengalOS-team/pkgs/accountsservice.git"
@@ -166,7 +166,7 @@ build-bengalos-system-nightly:
   extends: .build
   parallel:
     matrix:
-      - TAG: ["arm64", "debs"]
+      - TAG: ["arm64", "bengalos:debs"]
         URL:
           - "https://salsa.debian.org/BengalOS-team/pkgs/bengalos.git"
           - "https://salsa.debian.org/BengalOS-team/pkgs/bengalos-firmware.git"
