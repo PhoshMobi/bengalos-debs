@@ -107,6 +107,13 @@ def main(argv):
     parser.add_argument(
         "-t", "--tag", dest="tag", required=True, help="Tag to artifacts for", type=str
     )
+    parser.add_argument(
+        "-o",
+        "--download-only",
+        dest="download_only",
+        action="store_true",
+        help="Download artifacts only",
+    )
     args = parser.parse_args(argv[1:])
 
     if not args.target:
@@ -121,6 +128,11 @@ def main(argv):
     tmpdir, artifacts_dir = download_artifacts(project, tag)
     if artifacts_dir is None:
         return 1
+
+    if args.download_only:
+        kernel = glob.glob(str(artifacts_dir / f"linux-image-*-{args.device}*.deb"))
+        shutil.copy(kernel[0], ".")
+        return 0
 
     changesfile = fixup_changes(artifacts_dir)
     upload(changesfile, args.target)
