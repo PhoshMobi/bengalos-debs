@@ -105,7 +105,7 @@ def main(argv):
         help="kernel device type",
     )
     parser.add_argument(
-        "-t", "--tag", dest="tag", required=True, help="kernel device type", type=str
+        "-t", "--tag", dest="tag", required=True, help="Tag to artifacts for", type=str
     )
     args = parser.parse_args(argv[1:])
 
