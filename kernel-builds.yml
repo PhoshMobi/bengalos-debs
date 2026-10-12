@@ -21,7 +21,7 @@ build-bindeb:
     BUILD: kernel-build.sh
     KDEB_CHANGELOG_DIST: forky-nightly
   tags:
-    - debs
+    - bengalos:kernels:arm64
   before_script:
     - |
       : "${ARCH:?ARCH must be set}"
