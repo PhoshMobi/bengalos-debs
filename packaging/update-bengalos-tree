@@ -2,7 +2,7 @@
 #
 # Update the packaging branch with an update branch
 # replacing the target tree completely. This allows
-# for fast fowarard pushes without merge conflicts.
+# for fast forward pushes without merge conflicts.
 #
 # Use: $0 <update-to-foo-branch>
 # THe branch should have a changelog from
