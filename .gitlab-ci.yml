@@ -62,8 +62,7 @@ set-build-timestamp:
     DEBIAN_DIST: forky
     DEBIAN_IMAGE: debian:forky
     DEBIAN_TARGET_DIST: forky-nightly
-    # TODO: reenable uim once it enters forky again
-    DEB_BUILD_PROFILES: nocheck noinsttest pkg.phoc.embedwlroots pkg.phoc.trace noudeb pkg.ui pkg.phosh-osk-stevia.nouim
+    DEB_BUILD_PROFILES: nocheck noinsttest pkg.phoc.embedwlroots pkg.phoc.trace noudeb
     DEB_BUILD_OPTIONS: nocheck
     DEBFULLNAME: "Next builds"
     DEBEMAIL: "next-builds@phosh.mobi"
