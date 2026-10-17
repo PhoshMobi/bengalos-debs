@@ -1,5 +1,9 @@
 #!/bin/bash
 #
+# Copyright (C) 2026 Phosh.mobi e.V.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # Build a kernel in CI
 
 set -e
@@ -10,7 +14,9 @@ Build a kernel in CI
 
 Usage:
 
-  CI_COMMIT_TAG=\$(git describe HEAD --match='bengalos/*') CROSS_COMPILE=aarch64-linux-gnu- DEFCONFIG="defconfig sdm845.config" ARCH=arm64 $0
+  CI_COMMIT_TAG=\$(git describe HEAD --match='bengalos/*') DEFCONFIG="defconfig sdm845.config" $0 [-R]
+
+  -R : Refetch bengalos config fragment
 EOF
 }
 
@@ -19,6 +25,9 @@ while [ -n "$1" ]; do
     -h|-\?|--help)
        help
        exit 0
+       ;;
+    -R)
+       refresh=1
        ;;
     *)
        help
@@ -42,6 +51,15 @@ if [ -n "$CI_COMMIT_TAG" ]; then
   echo "Using package version ${KDEB_PKGVERSION}"
 else
   echo "Not setting package version"
+fi
+
+bengalos_fragment="arch/${ARCH}/configs/bengalos.config"
+[ -z "${refresh}" ] || rm -f "${bengalos_fragment}"
+
+# Fetch BengalOS config fragment if missing
+if [ ! -f arch/arm64/configs/bengalos.config ]; then
+  echo "Fetching BengalOS config fragment to ${bengalos_fragment}…"
+  wget -O "${bengalos_fragment}" https://salsa.debian.org/BengalOS-team/bengalos-debs/raw/main/kernel-configs/bengalos.config
 fi
 
 # shellcheck disable=SC2086
