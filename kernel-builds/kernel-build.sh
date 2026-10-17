@@ -28,15 +28,8 @@ while [ -n "$1" ]; do
   shift
 done
 
-if [ -z "${ARCH}" ]; then
-    echo "ARCH not set" 1>&2
-    exit 1
-fi
-
-if [ -z "${CROSS_COMPILE}" ]; then
-    echo "CROSS_COMPILE not set" 1>&2
-    exit 1
-fi
+ARCH=${ARCH:-arm64}
+CROSS_COMPILE=${CROSS_COMPILE:-aarch64-linux-gnu-}
 
 if [ -z "${DEFCONFIG}" ]; then
     echo "DEFCONFIG not set" 1>&2
