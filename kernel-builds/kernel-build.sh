@@ -64,4 +64,10 @@ fi
 
 # shellcheck disable=SC2086
 make ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" ${DEFCONFIG} bengalos.config
+
+localversion=$(sed -n 's/^CONFIG_LOCALVERSION="\(.*\)"/\1/p' .config)
+KDEB_SOURCENAME=${KDEB_SOURCENAME:-"linux${localversion}"}
+export KDEB_SOURCENAME
+echo "Using source package name ${KDEB_SOURCENAME}"
+
 make -j"$(nproc)" ARCH="${ARCH}" CROSS_COMPILE="${CROSS_COMPILE}" bindeb-pkg
