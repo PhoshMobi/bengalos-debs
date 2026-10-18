@@ -21,10 +21,11 @@ while [ -n "$1" ]; do
        exit 0
        ;;
     *)
-	help
-	exit 1
-	;;
+       help
+       exit 1
+       ;;
   esac
+  shift
 done
 
 if [ -z "${ARCH}" ]; then
