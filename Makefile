@@ -1,5 +1,6 @@
 SCRIPTS=\
   build-git-deb \
+  packaging/update-bengalos-tree \
   $(wildcard kernel-builds/*.sh)
   $(NULL)
 

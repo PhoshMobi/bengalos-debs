@@ -2,7 +2,7 @@
 #
 # Update the packaging branch with an update branch
 # replacing the target tree completely. This allows
-# for fast fowarard pushes without merge conflicts.
+# for fast forward pushes without merge conflicts.
 #
 # Use: $0 <update-to-foo-branch>
 # THe branch should have a changelog from
@@ -10,13 +10,37 @@
 
 set -e
 
-PKGBRANCH="packaging/forky"
+function merge()
+{
+  local pkgbranch="$1"
+  local source="$2"
+
+  echo "🔀 Merging ${source} to ${pkgbranch}"
+
+  git switch "${pkgbranch}"
+  tree=$(git rev-parse "${source}"'^{tree}')
+  parent1=$(git rev-parse HEAD)
+  parent2=$(git rev-parse "${source}^{commit}")
+
+  commit=$(git commit-tree "$tree" -p "$parent1" -p "$parent2" -m "Merge ${source} into ${pkgbranch}")
+  git reset --hard "$commit"
+}
+
+for b in packaging/forky bengalos/latest; do
+    if git show-ref --verify --quiet refs/heads/$b; then
+       branch="$b"
+    fi
+done
+
+if [ -z "${branch}" ]; then
+    echo "Can't find packaging branch"
+    exit 1
+fi
+
 source="$1"
+if [ -z "${source}" ]; then
+    echo "Source ref not set"
+    exit 1
+fi
 
-git switch "${PKGBRANCH}"
-tree=$(git rev-parse "${source}"^{tree})
-parent1=$(git rev-parse HEAD)
-parent2=$(git rev-parse "${source}^{commit}")
-
-commit=$(git commit-tree "$tree" -p "$parent1" -p "$parent2" -m "Merge ${source} into ${PKGBRANCH}")
-git reset --hard "$commit"
+merge "$branch" "$source"

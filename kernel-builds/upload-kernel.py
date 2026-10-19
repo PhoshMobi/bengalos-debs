@@ -29,12 +29,19 @@ def download_artifacts(project, tag):
     artifacts_dir.mkdir()
 
     with zip_path.open("wb") as f:
-        project.artifacts.download(
-            ref_name=tag,
-            job=JOBNAME,
-            streamed=True,
-            action=f.write,
-        )
+        try:
+            project.artifacts.download(
+                ref_name=tag,
+                job=JOBNAME,
+                streamed=True,
+                action=f.write,
+            )
+        except gitlab.exceptions.GitlabGetError as e:
+            if e.response_code == 404:
+                print(f"Can't find artifact for tag {tag}")
+                return None, None
+            else:
+                raise
 
     print("Unpacking artifacts…")
     with zipfile.ZipFile(zip_path) as z:
@@ -94,11 +101,18 @@ def main(argv):
         "--device",
         dest="device",
         required=True,
-        choices=["sdm670", "sdm845"],
+        choices=["sc7280", "sdm670", "sdm845"],
         help="kernel device type",
     )
     parser.add_argument(
-        "-t", "--tag", dest="tag", required=True, help="kernel device type", type=str
+        "-t", "--tag", dest="tag", required=True, help="Tag to artifacts for", type=str
+    )
+    parser.add_argument(
+        "-o",
+        "--download-only",
+        dest="download_only",
+        action="store_true",
+        help="Download artifacts only",
     )
     args = parser.parse_args(argv[1:])
 
@@ -112,6 +126,14 @@ def main(argv):
     print(f"Feching {tag} from {GITLAB_URL}/{url}")
     project = gl.projects.get(url)
     tmpdir, artifacts_dir = download_artifacts(project, tag)
+    if artifacts_dir is None:
+        return 1
+
+    if args.download_only:
+        kernel = glob.glob(str(artifacts_dir / f"linux-image-*-{args.device}*.deb"))
+        shutil.copy(kernel[0], ".")
+        return 0
+
     changesfile = fixup_changes(artifacts_dir)
     upload(changesfile, args.target)
 
