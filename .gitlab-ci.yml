@@ -153,7 +153,6 @@ build-extra-system-nightly:
       - TAG: ["arm64", "bengalos:debs"]
         BRANCH: packaging/forky
         URL:
-          - "https://salsa.debian.org/BengalOS-team/pkgs/accountsservice.git"
           - "https://salsa.debian.org/BengalOS-team/pkgs/droid-juicer.git"
           - "https://salsa.debian.org/BengalOS-team/pkgs/gdk-pixbuf.git"
           - "https://salsa.debian.org/BengalOS-team/pkgs/libcamera.git"
