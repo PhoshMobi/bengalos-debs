@@ -14,9 +14,10 @@ Build a kernel in CI
 
 Usage:
 
-  CI_COMMIT_TAG=\$(git describe HEAD --match='bengalos/*') $0 [-R] [--sc7280|--sdm670|--sdm845]
+  CI_COMMIT_TAG=\$(git describe HEAD --match='bengalos/*') $0 [-R] [--rk3399|--sc7280|--sdm670|--sdm845]
 
   -R : Refetch bengalos config fragment
+  --rk3399: Use kernel configs for RK3399 tree
   --sc7280: Use kernel configs for SC7280 tree
   --sdm670: Use kernel configs for SDM670 tree
   --sdm845: Use kernel configs for SDM845 tree
@@ -32,6 +33,9 @@ while [ -n "$1" ]; do
        ;;
     -R)
        refresh=1
+       ;;
+    --rk3399)
+       DEFCONFIG="defconfig rk3399.config"
        ;;
     --sc7280)
        DEFCONFIG="defconfig sc7280.config"
