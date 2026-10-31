@@ -14,9 +14,13 @@ Build a kernel in CI
 
 Usage:
 
-  CI_COMMIT_TAG=\$(git describe HEAD --match='bengalos/*') DEFCONFIG="defconfig sdm845.config" $0 [-R]
+  CI_COMMIT_TAG=\$(git describe HEAD --match='bengalos/*') $0 [-R] [--sc7280|--sdm670|--sdm845]
 
   -R : Refetch bengalos config fragment
+  --sc7280: Use kernel configs for SC7280 tree
+  --sdm670: Use kernel configs for SDM670 tree
+  --sdm845: Use kernel configs for SDM845 tree
+
 EOF
 }
 
@@ -28,6 +32,15 @@ while [ -n "$1" ]; do
        ;;
     -R)
        refresh=1
+       ;;
+    --sc7280)
+       DEFCONFIG="defconfig sc7280.config"
+       ;;
+    --sdm670)
+       DEFCONFIG="defconfig sdm845.config sdm670.config"
+       ;;
+    --sdm845)
+       DEFCONFIG="defconfig sdm845.config"
        ;;
     *)
        help
@@ -41,8 +54,10 @@ ARCH=${ARCH:-arm64}
 CROSS_COMPILE=${CROSS_COMPILE:-aarch64-linux-gnu-}
 
 if [ -z "${DEFCONFIG}" ]; then
-    echo "DEFCONFIG not set" 1>&2
-    exit 1
+  echo "DEFCONFIG not set" 1>&2
+  exit 1
+else
+  echo "Using config ${DEFCONFIG}"
 fi
 
 if [ -n "$CI_COMMIT_TAG" ]; then
