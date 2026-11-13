@@ -1,8 +1,8 @@
-From 480b40c8c7773b20a425226a66f3d4c93b58105b Mon Sep 17 00:00:00 2001
-Message-ID: <480b40c8c7773b20a425226a66f3d4c93b58105b.1764230183.git.agx@sigxcpu.org>
+From a2341cb127e6caad67777ffc5cd8f269b5c50910 Mon Sep 17 00:00:00 2001
+Message-ID: <a2341cb127e6caad67777ffc5cd8f269b5c50910.1794554595.git.agx@sigxcpu.org>
 From: =?UTF-8?q?Guido=20G=C3=BCnther?= <agx@sigxcpu.org>
 Date: Thu, 27 Nov 2025 08:55:44 +0100
-Subject: [PATCH] d/control: Drop global-executer dependency
+Subject: [PATCH 1/2] d/control: Drop global-executer dependency
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -27,5 +27,5 @@ index 2eeed24..9c8719f 100644
   librust-clap-4-dev (>= 4.5.4~~),
   librust-futures-util-0.3-dev (>= 0.3.30~~),
 -- 
-2.51.0
+2.53.0
 
