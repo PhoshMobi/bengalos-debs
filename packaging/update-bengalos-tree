@@ -6,7 +6,7 @@
 #
 # Use: $0 <update-to-foo-branch>
 # THe branch should have a changelog from
-# gbp dch -R --local=bengalos
+# gbp dch -R --local=bengalos --dist=forky-nightly
 
 set -e
 
