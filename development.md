@@ -4,7 +4,7 @@
 
 For forked packages we usually
 
-- Fork from the Debina packaging on salsa
+- Fork from the Debian packaging on salsa
 - Change the packaging branch to `packaging/<dist>`
 - Adjust `gbp.conf` to match that
 - Adjust `debian/salsa-ci.yml` for that
@@ -23,12 +23,12 @@ e.g. 2.1 turns into 2.1bengalos1.
 gbp dch -R --local=bengalos
 ```
 
-Should do the right thing.
+should do the right thing.
 
 As BengalOS is a rolling release we usually only update the changelog
-after imporint a new version from Debian. However it is also fine to
+after importing a new version from Debian. However it is also fine to
 update the changelog once you made changes to the BengalOS specific
-modifications. This makes it a bit easier to spot if the chnages are
+modifications. This makes it a bit easier to spot if the changes are
 included in the image.
 
 ### Updating from Debian

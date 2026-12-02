@@ -132,6 +132,7 @@ build-extra-core-nightly:
           - "https://gitlab.gnome.org/World/Phosh/phosh-session-services.git"
           - "https://gitlab.gnome.org/World/Phosh/phosh-wallpapers.git"
           - "https://gitlab.gnome.org/World/Phosh/xdg-desktop-portal-phosh.git"
+          - "https://gitlab.gnome.org/guidog/phosh-wifi-qr-connect.git"
 
 build-extra-apps-nightly:
   stage: extra
@@ -142,8 +143,7 @@ build-extra-apps-nightly:
         BRANCH: packaging/forky
         URL:
           - "https://salsa.debian.org/BengalOS-team/pkgs/gnome-clocks.git"
-          - "https://salsa.debian.org/BengalOS-team/pkgs/gnome-screenshots.git"
-          - "https://gitlab.gnome.org/guidog/phosh-wifi-qr-connect.git"
+          - "https://salsa.debian.org/BengalOS-team/pkgs/snapshot.git"
 
 build-extra-system-nightly:
   stage: extra
