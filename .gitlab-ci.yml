@@ -132,7 +132,7 @@ build-extra-core-nightly:
           - "https://gitlab.gnome.org/World/Phosh/phosh-session-services.git"
           - "https://gitlab.gnome.org/World/Phosh/phosh-wallpapers.git"
           - "https://gitlab.gnome.org/World/Phosh/xdg-desktop-portal-phosh.git"
-          - "https://gitlab.gnome.org/guidog/phosh-wifi-qr-connect.git"
+          - "https://gitlab.gnome.org/World/Phosh/phosh-wifi-qr-connect.git"
 
 build-extra-apps-nightly:
   stage: extra
