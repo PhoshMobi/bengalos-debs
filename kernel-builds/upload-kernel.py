@@ -101,7 +101,7 @@ def main(argv):
         "--device",
         dest="device",
         required=True,
-        choices=["sc7280", "sdm670", "sdm845"],
+        choices=["rk3399", "sc7280", "sdm670", "sdm845"],
         help="kernel device type",
     )
     parser.add_argument(
