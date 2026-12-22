@@ -28,6 +28,7 @@ workflow:
 
 variables:
   LINT_DEPS: make shellcheck yamllint flake8 black
+  DEBIAN_IMAGE: registry.salsa.debian.org/bengalos-team/container-images/image-mirror/debian:forky
 
 .blessed_builder_only: &blessed_builder_only
   rules:
@@ -42,7 +43,7 @@ variables:
 set-build-timestamp:
   <<: *blessed_builder_only
   stage: prepare
-  image: debian:forky
+  image: $DEBIAN_IMAGE
   tags:
     - bengalos:debs
   script:
@@ -60,7 +61,6 @@ set-build-timestamp:
   <<: *blessed_builder_only
   variables:
     DEBIAN_DIST: forky
-    DEBIAN_IMAGE: debian:forky
     DEBIAN_TARGET_DIST: forky-nightly
     DEB_BUILD_PROFILES: nocheck noinsttest pkg.phoc.embedwlroots pkg.phoc.trace noudeb
     DEB_BUILD_OPTIONS: nocheck
@@ -173,7 +173,7 @@ build-bengalos-system-nightly:
 lint:
   stage: lint
   needs: []
-  image: 'debian:forky'
+  image: $DEBIAN_IMAGE
   script:
     - apt-get update
     - apt-get -y install $LINT_DEPS
